@@ -625,7 +625,7 @@ def pg_inicio():
         for p in obras[:3])
     tablero = f"""<div class="tablero">
 <div class="tt"><b>Obras abiertas hoy</b><span>{E(fecha_txt(datetime.now(timezone.utc).isoformat()))}</span></div>
-<div class="cifras"><div><b>{len(obras)}</b>procesos abiertos</div><div><b>{len(pronto)}</b>cierran esta semana</div><div><b>RD${suma / 1_000_000:,.0f} MM</b>en juego</div></div>
+<div class="cifras"><div><b>{len(obras)}</b>procesos abiertos</div><div><b>{len(pronto)}</b>cierran en 7 días</div><div><b>RD${suma / 1_000_000:,.0f} MM</b>en juego</div></div>
 <ul>{proximas}</ul>
 <p style="margin:10px 0 0;font-size:13.5px"><a href="/licitaciones">Ver todas las obras abiertas</a></p>
 </div>""" if obras else ""
