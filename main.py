@@ -320,6 +320,15 @@ def etl_contratos_loop():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Inicia el monitor API y el scraper en tiempo real al arrancar."""
+    # En los entornos de vista previa de Railway (PR) no se arrancan las tareas
+    # automáticas: comparten base de datos y claves con producción y mandarían
+    # notificaciones y correos repetidos a los usuarios.
+    entorno = os.getenv("RAILWAY_ENVIRONMENT_NAME", "production")
+    if entorno != "production" and os.getenv("FORZAR_TAREAS") != "1":
+        print(f"⏸️ Entorno '{entorno}': tareas automáticas desactivadas (solo producción)")
+        yield
+        return
+
     # Monitor API DGCP (cada 8h, enriquece con UNSPSC)
     hilo_monitor = threading.Thread(target=monitor_loop, daemon=True, name="monitor_loop")
     hilo_monitor.start()
@@ -414,6 +423,11 @@ async def redirigir_a_dominio_oficial(request: Request, call_next):
             destino += f"?{request.url.query}"
         return RedirectResponse(destino, status_code=301)
     return await call_next(request)
+
+# ── Web pública (SEO): servicios, licitaciones por proceso, guías, datos,
+#    robots.txt, sitemap.xml y llms.txt. Ver web_publica.py ──
+import web_publica
+web_publica.instalar(app, supabase)
 
 # ── Agentes de growth marketing ──────────────────────────
 app.include_router(agentes_router)
