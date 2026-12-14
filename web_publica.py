@@ -379,15 +379,19 @@ main{padding-bottom:10px}
 .cifras-fila{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--b);border-radius:8px;margin:28px 0 0}
 .cifras-fila div{flex:1 1 220px;padding:16px 20px;border-right:1px solid var(--b);font-size:14.5px;color:var(--g);line-height:1.4}
 .cifras-fila div:last-child{border-right:0}.cifras-fila .num{display:block;font-size:26px;font-weight:700;color:var(--v)}
-.servicios{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
-.servicios div{border-top:2px solid var(--v);padding:14px 0 18px}
-.servicios h3{margin:0 0 6px}.servicios p{margin:0 0 8px;color:#38443c}.servicios a{font-weight:500;text-decoration:none}
+.banda{background:var(--v);color:#fff;margin:52px calc(50% - 50vw) 0;padding:46px calc(50vw - 50%) 50px}
+.banda h2{color:#fff;margin:0 0 6px;font-size:28px}.banda .sub{color:#cfe3d5;margin:0 0 26px;max-width:640px}
+.servicios{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.serv{background:#fff;color:var(--t);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column}
+.serv h3{margin:0 0 8px;font-size:20px;font-weight:700}.serv p{margin:0 0 10px;color:#38443c}
+.serv ul{margin:0 0 16px;padding-left:18px;color:#38443c;font-size:15px}.serv li{margin:2px 0}
+.serv .btn{align-self:flex-start;margin-top:auto}
+.serv.prin{background:var(--l)}.serv.prin p,.serv.prin ul{color:var(--v)}.serv.prin .btn{background:var(--v);color:#fff}
 .pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .pasos li{counter-increment:p;background:#fff;border:1px solid var(--b);border-radius:8px;padding:14px 16px;font-size:15px}
 .pasos li:before{content:"Paso " counter(p);display:block;font-family:Poppins,sans-serif;font-size:12.5px;color:var(--v2);font-weight:700;margin-bottom:4px}
 .procs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
-.proc{background:#fff;border:1px solid var(--b);border-left:5px solid var(--v2);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px}
-.proc.urg{border-left-color:var(--r)}.proc.pronto{border-left-color:var(--a)}
+.proc{background:#fff;border:1px solid var(--b);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px}
 .etqs{display:flex;flex-wrap:wrap;gap:6px}
 .etq{font-size:11.5px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:4px;background:#eef1ec;color:#38443c;text-transform:uppercase}
 .etq.inst{background:var(--v);color:#fff}.etq.mip{background:#dcfce7;color:#14532d}
@@ -417,7 +421,7 @@ footer{background:#0a2e17;color:#c4d9ca;margin-top:56px;padding:36px 0 26px;font
 footer a{color:#c4d9ca}footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}footer b{color:#fff;font-family:Poppins,sans-serif}
 .wa-flot{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;font-weight:700;padding:11px 16px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:9;font-size:14.5px}
 .wa-flot:hover{color:#fff;background:#1ebe5b}
-@media(max-width:860px){.hero .c{grid-template-columns:1fr}.procs,.servicios{grid-template-columns:1fr}.pasos{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr 1fr}.ficha div:nth-child(2){border-right:0}.ficha div:nth-child(-n+2){border-bottom:1px solid var(--b)}}
+@media(max-width:860px){.hero .c{grid-template-columns:1fr}.procs,.servicios{grid-template-columns:1fr}.banda{padding-left:22px;padding-right:22px;margin-left:-22px;margin-right:-22px}.pasos{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr 1fr}.ficha div:nth-child(2){border-right:0}.ficha div:nth-child(-n+2){border-bottom:1px solid var(--b)}}
 @media(max-width:560px){body{padding-bottom:64px}.monto b{font-size:16px}.hero h1{font-size:30px}h1{font-size:26px}nav a{margin:0 14px 0 0}.hero .btn2{margin:10px 0 0}.pasos{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.cta .btn{grid-row:auto;grid-column:auto;justify-self:start}.cta .nota{grid-column:auto}}
 """
 
@@ -639,8 +643,10 @@ def pg_inicio():
 {tablero}
 </div></section>"""
     servicios = "".join(
-        f'<div><h3>{E(s["nombre"])}</h3><p>{E(s["resumen"])}</p><a href="{s["ruta"]}">Ver el servicio →</a></div>'
-        for s in C.SERVICIOS)
+        f'<div class="serv{" prin" if i == 0 else ""}"><h3>{E(s["nombre"])}</h3><p>{E(s["resumen"])}</p>'
+        f'<ul>{"".join(f"<li>{E(x)}</li>" for x in s["incluye"])}</ul>'
+        f'<a class="btn" href="{s["ruta"]}">Ver el servicio</a></div>'
+        for i, s in enumerate(C.SERVICIOS))
     dato_extra = ""
     if d and d.get("obras_con_monto"):
         dato_extra = (f'<p>De las {d["obras_con_monto"]:,} obras con monto publicadas en el portal de Compras Dominicanas en los últimos 12 meses, '
@@ -650,14 +656,17 @@ def pg_inicio():
 <div class="cifras-fila">
 <div><span class="num">{C.OFERTAS_ADJUDICADAS} de {C.OFERTAS_PREPARADAS}</span>ofertas preparadas por nosotros fueron adjudicadas ({pct}%)</div>
 <div><span class="num">2 a 3 días</span>para entregar la oferta completa*</div>
-<div><span class="num">+10 años</span>en obra pública dominicana</div>
+<div><span class="num">Muchos años</span>de experiencia en obra pública dominicana</div>
 </div>
 <h2>Obras abiertas ahora</h2>
 {lista_procesos(recientes)}
 <p><a class="btn2" href="/licitaciones">Ver todas las obras abiertas</a></p>
 {dato_extra}
-<h2>Lo que hacemos</h2>
+<section class="banda">
+<h2>Lo que hacemos por tu empresa</h2>
+<p class="sub">Tú te dedicas a construir. Nosotros nos encargamos de que tu oferta llegue completa, a tiempo y sin errores que te saquen del proceso.</p>
 <div class="servicios">{servicios}</div>
+</section>
 <h2>Cómo trabajamos</h2>
 <ol class="pasos">
 <li><strong>Nos escribes con el código del proceso.</strong> Lo encuentras en el portal de Compras Dominicanas o en nuestras <a href="/licitaciones">obras abiertas</a>.</li>
@@ -666,7 +675,7 @@ def pg_inicio():
 <li><strong>Seguimos el proceso hasta la adjudicación,</strong> con aclaraciones y subsanaciones incluidas.</li>
 </ol>
 <h2>Quién está detrás</h2>
-<p>LicitacionLab lo fundó el <a href="/ing-luis-antigua">Ing. Luis Antigua</a>, ingeniero civil con más de 10 años en proyectos de infraestructura pública dominicana con la CAASD, el INAPA, el MOPC y el MIVHED. Prepara presupuestos con APU, cronogramas y ofertas técnicas, y conoce a fondo la ley de compras públicas.</p>
+<p>LicitacionLab lo fundó el <a href="/ing-luis-antigua">Ing. Luis Antigua</a>, ingeniero civil con muchos años de experiencia en proyectos de infraestructura pública dominicana con la CAASD, el INAPA, el MOPC y el MIVHED. Prepara presupuestos con APU, cronogramas y ofertas técnicas, y conoce a fondo la ley de compras públicas.</p>
 <p>También tenemos una <a href="/plataforma">plataforma de alertas</a> que vigila el portal de Compras Dominicanas y te avisa cuando sale un proceso de tu rubro.</p>
 {bloque_cta()}
 """
@@ -818,7 +827,7 @@ def pg_fundador():
                "address": {"@type": "PostalAddress", "addressLocality": C.CIUDAD, "addressCountry": "DO"}}
     cuerpo = f"""
 <h1>Ing. Luis Antigua, fundador de LicitacionLab</h1>
-<p>Luis Antigua es ingeniero civil con más de 10 años de experiencia en proyectos de infraestructura pública dominicana con la CAASD, el INAPA, el MOPC y el MIVHED, y en consultoría de licitaciones.</p>
+<p>Luis Antigua es ingeniero civil con muchos años de experiencia en proyectos de infraestructura pública dominicana con la CAASD, el INAPA, el MOPC y el MIVHED, y en consultoría de licitaciones.</p>
 <h2>Especialidad</h2>
 <ul>
 <li>Presupuestos de obra con análisis de costos unitarios (APU).</li>
@@ -832,7 +841,7 @@ def pg_fundador():
 {bloque_cta()}
 """
     return pagina("Ing. Luis Antigua, fundador de LicitacionLab | Licitaciones públicas RD",
-                  "Ingeniero civil con más de 10 años en infraestructura pública dominicana (CAASD, INAPA, MOPC, MIVHED). Experto en presupuestos con APU y licitaciones.",
+                  "Ingeniero civil con muchos años de experiencia en infraestructura pública dominicana (CAASD, INAPA, MOPC, MIVHED). Experto en presupuestos con APU y licitaciones.",
                   "/ing-luis-antigua", cuerpo, schemas=[persona], og_tipo="profile",
                   migas=[("Inicio", ruta_inicio()), ("Ing. Luis Antigua", "/ing-luis-antigua")])
 
@@ -1149,7 +1158,7 @@ def llms_txt() -> str:
 
 > LicitacionLab ({C.RAZON_SOCIAL}, RNC {C.RNC}) prepara ofertas de licitaciones públicas en República Dominicana: Sobre A, Sobre B, oferta técnica, presupuestos con análisis de costos unitarios (APU), análisis de pliegos y auditoría de ofertas. Entrega la oferta completa en 2 a 3 días desde que tiene la información del cliente (ciertas restricciones aplican) y da seguimiento hasta la adjudicación. Con base en {C.CIUDAD}, Santo Domingo; atiende todo el país.
 
-Fundador: Ing. Luis Antigua, ingeniero civil con más de 10 años en infraestructura pública dominicana (CAASD, INAPA, MOPC, MIVHED). Resultado: {C.OFERTAS_ADJUDICADAS} de {C.OFERTAS_PREPARADAS} ofertas preparadas fueron adjudicadas.
+Fundador: Ing. Luis Antigua, ingeniero civil con muchos años de experiencia en infraestructura pública dominicana (CAASD, INAPA, MOPC, MIVHED). Resultado: {C.OFERTAS_ADJUDICADAS} de {C.OFERTAS_PREPARADAS} ofertas preparadas fueron adjudicadas.
 Contacto: WhatsApp {C.WHATSAPP_VISIBLE} (+1 809 815 4457), {C.CORREO}, Instagram @licitacionlab.
 Para quién: constructoras, ingenieros personas físicas y MIPYMES que participan en licitaciones de obras, bienes y servicios del Estado dominicano.
 

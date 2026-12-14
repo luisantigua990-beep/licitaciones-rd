@@ -59,24 +59,28 @@ SERVICIOS = [
         "nombre": "Preparación de ofertas de licitación",
         "resumen": "Sobre A y Sobre B completos, listos para entregar, con seguimiento hasta la adjudicación.",
         "wa": "Hola, quiero que me preparen la oferta de una licitación. El código del proceso es: ",
+        "incluye": ["Formularios y documentos del Sobre A", "Metodología, cronograma y planes", "Presupuesto y APU del Sobre B", "Seguimiento hasta la adjudicación"],
     },
     {
         "ruta": "/presupuestos-y-apu-para-licitaciones",
         "nombre": "Presupuestos y análisis de costos unitarios (APU)",
         "resumen": "Presupuesto en la hoja oficial de la institución, con cada partida analizada en materiales, mano de obra y equipos.",
         "wa": "Hola, necesito el presupuesto con APU de una licitación. El código del proceso es: ",
+        "incluye": ["Hoja oficial de la institución, íntegra", "Un APU por cada partida", "Ajuste al monto que decidas", "Revisión del rango de precios"],
     },
     {
         "ruta": "/analisis-de-pliegos",
         "nombre": "Análisis de pliegos",
         "resumen": "Te decimos qué pide el pliego, qué te puede descalificar y si vale la pena participar.",
         "wa": "Hola, quiero un análisis del pliego de este proceso: ",
+        "incluye": ["Experiencia y requisitos financieros", "Documentos que no se pueden subsanar", "Criterios de evaluación y puntaje", "Informe en Word y PDF"],
     },
     {
         "ruta": "/auditoria-de-ofertas",
         "nombre": "Auditoría de ofertas",
         "resumen": "Revisamos tu oferta antes de entregarla, con los mismos criterios que usan los peritos para descalificar.",
         "wa": "Hola, quiero que me revisen una oferta antes de entregarla. El proceso es: ",
+        "incluye": ["Certificaciones vencidas", "Firmas, sellos y formularios", "Garantía de seriedad", "Presupuesto, APU y cronograma"],
     },
 ]
 
