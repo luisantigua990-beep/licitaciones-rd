@@ -342,48 +342,83 @@ def _precargar():
 # Plantilla HTML
 # ════════════════════════════════════════════════════════════════════════════
 CSS = """
-:root{--v:#0d3d1f;--v2:#14532d;--l:#4ade80;--r:#cc2200;--t:#1a1a1a;--g:#5b6560;--f:#f5f7f5;--b:#dde3de}
+@font-face{font-family:Poppins;src:url(/static/fonts/poppins-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(/static/fonts/poppins-medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(/static/fonts/poppins-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--v:#0d3d1f;--v2:#1d5c34;--l:#4ade80;--r:#cc2200;--a:#b86e00;--t:#17201a;--g:#5e6a62;--p:#f6f5ef;--b:#dcdcd2;--w:#fff}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--t);background:#fff}
+body{margin:0;font:16.5px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--p)}
+h1,h2,h3,.logo,.btn,.btn2,.num,.monto b{font-family:Poppins,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--v2)}a:hover{color:var(--v)}
-.c{max-width:1080px;margin:0 auto;padding:0 20px}
-header{background:var(--v);color:#fff}
-header .c{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-.logo{color:#fff;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.3px}.logo span{color:var(--l)}
-nav a{color:#e6f4ea;text-decoration:none;margin-left:18px;font-size:15px}nav a:hover{color:var(--l)}
-.btn{display:inline-block;background:var(--l);color:var(--v);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;border:0}
-.btn:hover{background:#86efac;color:var(--v)}
-.btn2{display:inline-block;color:var(--v);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;border:2px solid var(--v)}
-.hero{background:var(--v);color:#fff;padding:48px 0 56px}
-.hero h1{font-size:38px;line-height:1.15;margin:0 0 16px;max-width:820px}
-.hero p{font-size:19px;max-width:720px;color:#dcefe2;margin:0 0 26px}
-.hero .btn2{color:#fff;border-color:#fff;margin-left:10px}
-h1{font-size:32px;line-height:1.2;margin:32px 0 12px}h2{font-size:25px;line-height:1.25;margin:40px 0 12px}h3{font-size:19px;margin:24px 0 8px}
-.migas{font-size:14px;color:var(--g);margin-top:20px}.migas a{color:var(--g)}
-.datos3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
-.dato{border-left:4px solid var(--l);padding:6px 0 6px 14px}.dato b{display:block;font-size:26px;color:var(--v)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{border:1px solid var(--b);border-radius:10px;padding:18px 20px;background:#fff}
-.card h3{margin-top:0}.card a.mas{font-weight:700;text-decoration:none}
-.franja{background:var(--f);padding:8px 0 40px;margin-top:40px}
-table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15.5px}
-th,td{border-bottom:1px solid var(--b);padding:9px 8px;text-align:left;vertical-align:top}
-th{font-weight:700}
-.lista-proc{list-style:none;padding:0;margin:0}
-.lista-proc li{border-bottom:1px solid var(--b);padding:14px 0}
-.lista-proc a.t{font-weight:700;text-decoration:none;color:var(--t)}.lista-proc a.t:hover{color:var(--v2)}
-.meta{font-size:14.5px;color:var(--g)}
-.cierra{color:var(--r);font-weight:700}
-.cta{background:var(--v);color:#fff;border-radius:12px;padding:26px 28px;margin:32px 0}
-.cta h2{margin-top:0;color:#fff}.cta p{color:#dcefe2}
-.nota{font-size:13.5px;color:var(--g)}
-.art{max-width:760px}.art p,.art li{font-size:17.5px}
+.c{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:var(--v);color:#fff;border-bottom:3px solid var(--l)}
+header .c{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;flex-wrap:wrap}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:21px}.logo span{color:var(--l)}
+nav a{color:#d7eadc;text-decoration:none;margin-left:20px;font-size:14.5px}nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--l);color:var(--v);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;font-size:15px}
+.btn:hover{background:#7bf0a6;color:var(--v)}
+.btn2{display:inline-block;color:var(--v);font-weight:500;text-decoration:none;padding:10px 16px;border-radius:6px;border:1.5px solid var(--v);font-size:15px;background:transparent}
+.btn2:hover{background:var(--v);color:#fff}
+.hero{background:var(--v);color:#fff;padding:44px 0 48px}
+.hero .c{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:40px;line-height:1.12;margin:0 0 16px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--l)}
+.hero p{font-size:18px;color:#cfe3d5;margin:0 0 24px}
+.hero .btn2{color:#fff;border-color:rgba(255,255,255,.6);margin-left:8px}.hero .btn2:hover{background:#fff;color:var(--v)}
+.tablero{background:#fff;color:var(--t);border-radius:10px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tablero .tt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--b);padding-bottom:10px;margin-bottom:6px}
+.tablero .tt b{font-family:Poppins,sans-serif;font-size:15px}.tablero .tt span{font-size:12.5px;color:var(--g)}
+.tablero .cifras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0 12px}
+.tablero .cifras div{font-size:12.5px;color:var(--g);line-height:1.3}.tablero .cifras b{display:block;font-family:Poppins,sans-serif;font-size:22px;color:var(--v)}
+.tablero ul{list-style:none;margin:0;padding:0}.tablero li{border-top:1px dashed var(--b);padding:9px 0;font-size:13.5px;line-height:1.35}
+.tablero li a{color:var(--t);text-decoration:none;font-weight:500}.tablero li a:hover{color:var(--v2)}
+.tablero li small{display:block;color:var(--g);margin-top:2px}
+h1{font-size:32px;line-height:1.2;margin:30px 0 12px;font-weight:700}h2{font-size:24px;line-height:1.25;margin:44px 0 14px;font-weight:700}h3{font-size:18px;margin:22px 0 8px;font-weight:500}
+main{padding-bottom:10px}
+.migas{font-size:13.5px;color:var(--g);margin-top:18px}.migas a{color:var(--g)}
+.cifras-fila{display:flex;flex-wrap:wrap;background:#fff;border:1px solid var(--b);border-radius:8px;margin:28px 0 0}
+.cifras-fila div{flex:1 1 220px;padding:16px 20px;border-right:1px solid var(--b);font-size:14.5px;color:var(--g);line-height:1.4}
+.cifras-fila div:last-child{border-right:0}.cifras-fila .num{display:block;font-size:26px;font-weight:700;color:var(--v)}
+.servicios{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.servicios div{border-top:2px solid var(--v);padding:14px 0 18px}
+.servicios h3{margin:0 0 6px}.servicios p{margin:0 0 8px;color:#38443c}.servicios a{font-weight:500;text-decoration:none}
+.pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pasos li{counter-increment:p;background:#fff;border:1px solid var(--b);border-radius:8px;padding:14px 16px;font-size:15px}
+.pasos li:before{content:"Paso " counter(p);display:block;font-family:Poppins,sans-serif;font-size:12.5px;color:var(--v2);font-weight:700;margin-bottom:4px}
+.procs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
+.proc{background:#fff;border:1px solid var(--b);border-left:5px solid var(--v2);border-radius:8px;padding:14px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.proc.urg{border-left-color:var(--r)}.proc.pronto{border-left-color:var(--a)}
+.etqs{display:flex;flex-wrap:wrap;gap:6px}
+.etq{font-size:11.5px;font-weight:700;letter-spacing:.3px;padding:3px 8px;border-radius:4px;background:#eef1ec;color:#38443c;text-transform:uppercase}
+.etq.inst{background:var(--v);color:#fff}.etq.mip{background:#dcfce7;color:#14532d}
+.proc h3{font-size:16px;line-height:1.35;margin:0;font-weight:500}.proc h3 a{color:var(--t);text-decoration:none}.proc h3 a:hover{color:var(--v2);text-decoration:underline}
+.proc .cod{font-size:12.5px;color:var(--g);font-family:ui-monospace,Menlo,Consolas,monospace}
+.proc .pie{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-top:1px solid #ecece4;padding-top:10px;margin-top:auto}
+.monto{font-size:12px;color:var(--g);line-height:1.25}.monto b{display:block;font-size:18px;color:var(--t)}
+.plazo{text-align:right;font-size:12px;color:var(--g);line-height:1.3}
+.chip{display:inline-block;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:20px;background:#e6f4ea;color:var(--v2);margin-bottom:3px}
+.urg .chip{background:#fde4df;color:var(--r)}.pronto .chip{background:#fdf0d9;color:var(--a)}
+.proc .acc{display:flex;gap:8px;flex-wrap:wrap}.proc .acc a{font-size:13.5px;padding:7px 12px}
+.ficha{background:#fff;border:1px solid var(--b);border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0}
+.ficha div{padding:14px 18px;border-right:1px solid var(--b);font-size:12.5px;color:var(--g);line-height:1.35}.ficha div:last-child{border-right:0}
+.ficha b{display:block;font-family:Poppins,sans-serif;font-size:17px;color:var(--t);margin-top:3px}.ficha .rojo b{color:var(--r)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{border:1px solid var(--b);border-radius:8px;padding:18px 20px;background:#fff}.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px;background:#fff}
+th,td{border-bottom:1px solid var(--b);padding:9px 10px;text-align:left;vertical-align:top}th{font-weight:700}
+.cta{background:var(--v);color:#fff;border-radius:10px;padding:24px 26px;margin:36px 0;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:center}
+.cta h2{margin:0;color:#fff;font-size:22px}.cta p{color:#cfe3d5;margin:4px 0 0}.cta .btn{grid-row:1/3;grid-column:2}
+.cta .nota{grid-column:1/3;color:#9fbfaa;margin:6px 0 0}
+.meta{font-size:14px;color:var(--g)}
+.nota{font-size:13px;color:var(--g)}
+.art{max-width:760px;background:#fff;border:1px solid var(--b);border-radius:10px;padding:8px 34px 24px;margin-top:20px}.art p,.art li{font-size:17px}
 details{border-bottom:1px solid var(--b);padding:12px 0}summary{font-weight:700;cursor:pointer}
-footer{background:#0a2e17;color:#cfe3d5;margin-top:56px;padding:36px 0 28px;font-size:14.5px}
-footer a{color:#cfe3d5}footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-footer b{color:#fff}
-.wa-flot{position:fixed;right:16px;bottom:16px;background:var(--l);color:var(--v);font-weight:800;padding:12px 18px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:9}
-@media(max-width:720px){.hero h1{font-size:29px}h1{font-size:27px}nav a{margin:0 14px 0 0}.hero .btn2{margin:12px 0 0}}
+footer{background:#0a2e17;color:#c4d9ca;margin-top:56px;padding:36px 0 26px;font-size:14px}
+footer a{color:#c4d9ca}footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}footer b{color:#fff;font-family:Poppins,sans-serif}
+.wa-flot{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;font-weight:700;padding:11px 16px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:9;font-size:14.5px}
+.wa-flot:hover{color:#fff;background:#1ebe5b}
+@media(max-width:860px){.hero .c{grid-template-columns:1fr}.procs,.servicios{grid-template-columns:1fr}.pasos{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:1fr 1fr}.ficha div:nth-child(2){border-right:0}.ficha div:nth-child(-n+2){border-bottom:1px solid var(--b)}}
+@media(max-width:560px){body{padding-bottom:64px}.monto b{font-size:16px}.hero h1{font-size:30px}h1{font-size:26px}nav a{margin:0 14px 0 0}.hero .btn2{margin:10px 0 0}.pasos{grid-template-columns:1fr}.cta{grid-template-columns:1fr}.cta .btn{grid-row:auto;grid-column:auto;justify-self:start}.cta .nota{grid-column:auto}}
 """
 
 
@@ -511,20 +546,67 @@ def bloque_cta(titulo="¿Quieres que te preparemos la oferta?",
 <p class="nota" style="color:#9fbfaa;margin:14px 0 0">{E(C.NOTA_PLAZO)}</p></div>"""
 
 
+def siglas_de(p) -> str:
+    cod = p.get("codigo_proceso") or ""
+    sig = cod.split("-")[0].strip()
+    for k, (sg, nombre, _) in C.INSTITUCIONES.items():
+        if (p.get("unidad_compra") or "").strip().lower() == nombre.lower():
+            return sg
+    if sig.upper().startswith("AYUNT"):
+        return "Ayuntamiento"
+    return sig[:14] or "Institución"
+
+
+def plazo_restante(valor):
+    """(texto, clase) según cuánto falta para el cierre."""
+    cierre = _fecha(valor)
+    if not cierre:
+        return "Sin fecha", ""
+    dias = (cierre.date() - datetime.now(TZ_RD).date()).days
+    if dias < 0:
+        return "Cerrado", ""
+    if dias == 0:
+        return "Cierra hoy", "urg"
+    if dias == 1:
+        return "Cierra mañana", "urg"
+    if dias <= 3:
+        return f"Cierra en {dias} días", "urg"
+    if dias <= 7:
+        return f"Cierra en {dias} días", "pronto"
+    return f"Faltan {dias} días", ""
+
+
+def es_mipyme(p) -> bool:
+    return (str(p.get("dirigido_mipymes") or "").strip().lower() in ("si", "sí", "true", "1")
+            or "mipyme" in (p.get("titulo") or "").lower())
+
+
+def tarjeta_proceso(p) -> str:
+    codigo = p["codigo_proceso"]
+    url = f"/licitaciones/{slug_codigo(codigo)}"
+    texto, clase = plazo_restante(p.get("fecha_fin_recepcion_ofertas"))
+    etqs = [f'<span class="etq inst">{E(siglas_de(p))}</span>']
+    if p.get("modalidad"):
+        etqs.append(f'<span class="etq">{E(p["modalidad"])}</span>')
+    if es_mipyme(p):
+        etqs.append('<span class="etq mip">MIPYME</span>')
+    wa = f"Hola, quiero que me preparen la oferta del proceso {codigo}."
+    return f"""<article class="proc {clase}">
+<div class="etqs">{''.join(etqs)}</div>
+<h3><a href="{url}">{E(recortar(titulo_bonito(p.get("titulo")), 150))}</a></h3>
+<div class="cod">{E(codigo)}</div>
+<div class="pie">
+<div class="monto">Monto estimado<b>{E(monto_txt(p.get("monto_estimado"), p.get("divisa")))}</b></div>
+<div class="plazo"><span class="chip">{E(texto)}</span><br>{E(fecha_txt(p.get("fecha_fin_recepcion_ofertas"), True))}</div>
+</div>
+<div class="acc"><a class="btn2" href="{url}">Ver detalles</a><a class="btn" href="{wa_link(wa)}" rel="nofollow">Te preparamos la oferta</a></div>
+</article>"""
+
+
 def lista_procesos(procs, vacio="No hay procesos abiertos en esta lista ahora mismo."):
     if not procs:
         return f"<p>{E(vacio)} Revisa las <a href=\"/licitaciones\">obras abiertas</a> o activa las alertas en la <a href=\"/plataforma\">plataforma</a>.</p>"
-    ahora = datetime.now(TZ_RD)
-    items = []
-    for p in procs:
-        cierre = _fecha(p.get("fecha_fin_recepcion_ofertas"))
-        pronto = cierre and (cierre - ahora) < timedelta(days=4)
-        items.append(
-            f'<li><a class="t" href="/licitaciones/{slug_codigo(p["codigo_proceso"])}">{E(recortar(titulo_bonito(p.get("titulo")), 140))}</a>'
-            f'<div class="meta">{E(p["codigo_proceso"])} · {E(p.get("unidad_compra") or "")} · '
-            f'{E(monto_txt(p.get("monto_estimado"), p.get("divisa")))} · '
-            f'<span class="{"cierra" if pronto else ""}">Cierra el {E(fecha_txt(p.get("fecha_fin_recepcion_ofertas"), True))}</span></div></li>')
-    return f'<ul class="lista-proc">{"".join(items)}</ul>'
+    return f'<div class="procs">{"".join(tarjeta_proceso(p) for p in procs)}</div>'
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -533,16 +615,31 @@ def lista_procesos(procs, vacio="No hay procesos abiertos en esta lista ahora mi
 def pg_inicio():
     obras = obras_abiertas()
     recientes = sorted(obras, key=lambda p: p.get("fecha_publicacion") or "", reverse=True)[:6]
+    pronto = [p for p in obras if plazo_restante(p.get("fecha_fin_recepcion_ofertas"))[1] in ("urg", "pronto")]
+    suma = sum(float(p.get("monto_estimado") or 0) for p in obras)
     d = datos_obras()
     pct = round(C.OFERTAS_ADJUDICADAS * 100 / C.OFERTAS_PREPARADAS)
+    proximas = "".join(
+        f'<li><a href="/licitaciones/{slug_codigo(p["codigo_proceso"])}">{E(recortar(titulo_bonito(p.get("titulo")), 80))}</a>'
+        f'<small>{E(siglas_de(p))} · {E(monto_txt(p.get("monto_estimado"), p.get("divisa")))} · {E(plazo_restante(p.get("fecha_fin_recepcion_ofertas"))[0])}</small></li>'
+        for p in obras[:3])
+    tablero = f"""<div class="tablero">
+<div class="tt"><b>Obras abiertas hoy</b><span>{E(fecha_txt(datetime.now(timezone.utc).isoformat()))}</span></div>
+<div class="cifras"><div><b>{len(obras)}</b>procesos abiertos</div><div><b>{len(pronto)}</b>cierran esta semana</div><div><b>RD${suma / 1_000_000:,.0f} MM</b>en juego</div></div>
+<ul>{proximas}</ul>
+<p style="margin:10px 0 0;font-size:13.5px"><a href="/licitaciones">Ver todas las obras abiertas</a></p>
+</div>""" if obras else ""
     hero = f"""<section class="hero"><div class="c">
-<h1>Te preparamos la licitación completa, lista para entregar en 2 a 3 días*</h1>
+<div>
+<h1>Te preparamos la licitación completa, <em>lista en 2 a 3 días*</em></h1>
 <p>Sobre A, Sobre B, presupuesto con análisis de costos unitarios (APU), cronograma y planes. Para constructoras, ingenieros y MIPYMES que le venden al Estado dominicano.</p>
 <a class="btn" href="{wa_link('Hola, quiero que me preparen la oferta de una licitación. El código del proceso es: ')}">Cotizar por WhatsApp</a>
 <a class="btn2" href="/licitaciones">Ver obras abiertas</a>
+</div>
+{tablero}
 </div></section>"""
     servicios = "".join(
-        f'<div class="card"><h3>{E(s["nombre"])}</h3><p>{E(s["resumen"])}</p><a class="mas" href="{s["ruta"]}">Ver el servicio</a></div>'
+        f'<div><h3>{E(s["nombre"])}</h3><p>{E(s["resumen"])}</p><a href="{s["ruta"]}">Ver el servicio →</a></div>'
         for s in C.SERVICIOS)
     dato_extra = ""
     if d and d.get("obras_con_monto"):
@@ -550,28 +647,27 @@ def pg_inicio():
                       f'el <strong>{d["pct_menos5"]}%</strong> cuesta menos de RD$5 millones. Hay espacio para empresas pequeñas. '
                       f'<a href="/datos">Ver los datos</a>.</p>')
     cuerpo = f"""
-<div class="datos3">
-<div class="dato"><b>{C.OFERTAS_ADJUDICADAS} de {C.OFERTAS_PREPARADAS}</b>ofertas que hemos preparado fueron adjudicadas ({pct}%)</div>
-<div class="dato"><b>2 a 3 días</b>para entregar la oferta completa*</div>
-<div class="dato"><b>Más de 10 años</b>en obra pública dominicana</div>
+<div class="cifras-fila">
+<div><span class="num">{C.OFERTAS_ADJUDICADAS} de {C.OFERTAS_PREPARADAS}</span>ofertas preparadas por nosotros fueron adjudicadas ({pct}%)</div>
+<div><span class="num">2 a 3 días</span>para entregar la oferta completa*</div>
+<div><span class="num">+10 años</span>en obra pública dominicana</div>
 </div>
-<h2>Servicios</h2>
-<div class="grid">{servicios}</div>
-<h2>Cómo trabajamos</h2>
-<ol>
-<li><strong>Nos escribes con el código del proceso.</strong> Lo encuentras en el portal de Compras Dominicanas o en nuestras <a href="/licitaciones">obras abiertas</a>.</li>
-<li><strong>Te enviamos la cotización</strong> y la lista exacta de documentos que pide el pliego.</li>
-<li><strong>Preparamos el Sobre A y el Sobre B:</strong> formularios, documentación técnica, presupuesto y análisis de costos.</li>
-<li><strong>Damos seguimiento hasta la adjudicación:</strong> aclaraciones y subsanaciones incluidas.</li>
-</ol>
 <h2>Obras abiertas ahora</h2>
 {lista_procesos(recientes)}
 <p><a class="btn2" href="/licitaciones">Ver todas las obras abiertas</a></p>
 {dato_extra}
+<h2>Lo que hacemos</h2>
+<div class="servicios">{servicios}</div>
+<h2>Cómo trabajamos</h2>
+<ol class="pasos">
+<li><strong>Nos escribes con el código del proceso.</strong> Lo encuentras en el portal de Compras Dominicanas o en nuestras <a href="/licitaciones">obras abiertas</a>.</li>
+<li><strong>Te enviamos la cotización</strong> y la lista exacta de documentos que pide el pliego.</li>
+<li><strong>Preparamos el Sobre A y el Sobre B:</strong> formularios, parte técnica, presupuesto y análisis de costos.</li>
+<li><strong>Seguimos el proceso hasta la adjudicación,</strong> con aclaraciones y subsanaciones incluidas.</li>
+</ol>
 <h2>Quién está detrás</h2>
 <p>LicitacionLab lo fundó el <a href="/ing-luis-antigua">Ing. Luis Antigua</a>, ingeniero civil con más de 10 años en proyectos de infraestructura pública dominicana con la CAASD, el INAPA, el MOPC y el MIVHED. Prepara presupuestos con APU, cronogramas y ofertas técnicas, y conoce a fondo la ley de compras públicas.</p>
-<h2>Plataforma de alertas</h2>
-<p>Además del servicio, tenemos una <a href="/plataforma">plataforma</a> que vigila el portal de Compras Dominicanas y te avisa cuando sale un proceso de tu rubro.</p>
+<p>También tenemos una <a href="/plataforma">plataforma de alertas</a> que vigila el portal de Compras Dominicanas y te avisa cuando sale un proceso de tu rubro.</p>
 {bloque_cta()}
 """
     return pagina(
@@ -874,8 +970,7 @@ def pg_proceso(p):
     cierre = _fecha(p.get("fecha_fin_recepcion_ofertas"))
     abierto = (p.get("estado_proceso") == "Proceso publicado") and cierre and cierre > datetime.now(TZ_RD)
     monto = monto_txt(p.get("monto_estimado"), p.get("divisa"))
-    mipyme = (str(p.get("dirigido_mipymes") or "").strip().lower() in ("si", "sí", "true", "1")
-              or "mipyme" in (p.get("titulo") or "").lower())
+    mipyme = es_mipyme(p)
     wa = f"Hola, quiero que me preparen la oferta del proceso {codigo}."
     filas = [
         ("Código", E(codigo)), ("Institución", E(inst)), ("Modalidad", E(p.get("modalidad") or "No indicada")),
@@ -903,7 +998,14 @@ def pg_proceso(p):
                      "Sobre A y Sobre B completos en 2 a 3 días, con seguimiento hasta la adjudicación. Escríbenos y te enviamos la cotización.", wa) if abierto else ""
     portal = f'<a href="{E(p["url"])}" rel="nofollow noopener" target="_blank">Ver en el portal de Compras Dominicanas</a>' if p.get("url") else ""
     cuerpo = f"""
-<h1>{E(recortar(titulo, 180))}</h1>
+<div class="etqs" style="margin-top:22px"><span class="etq inst">{E(siglas_de(p))}</span>{f'<span class="etq">{E(p["modalidad"])}</span>' if p.get("modalidad") else ''}{'<span class="etq mip">MIPYME</span>' if mipyme else ''}</div>
+<h1 style="margin-top:10px">{E(recortar(titulo, 180))}</h1>
+<div class="ficha">
+<div>Monto estimado<b>{E(monto)}</b></div>
+<div class="{'rojo' if plazo_restante(p.get('fecha_fin_recepcion_ofertas'))[1] == 'urg' else ''}">{'Cierre' if abierto else 'Estado'}<b>{E(plazo_restante(p.get('fecha_fin_recepcion_ofertas'))[0] if abierto else 'Cerrado')}</b></div>
+<div>Fecha de cierre<b>{E(fecha_txt(p.get('fecha_fin_recepcion_ofertas')))}</b></div>
+<div>Institución<b>{E(siglas_de(p))}</b></div>
+</div>
 <p>{E(resumen)}</p>
 {cta}
 <h2>Datos del proceso</h2>
@@ -992,7 +1094,7 @@ def pg_guia(g):
            "image": url_abs("/static/og-licitacionlab.png")}
     otras = "".join(f'<li><a href="/guias/{o["slug"]}">{E(o["titulo"])}</a></li>' for o in GUIAS if o["slug"] != g["slug"])
     cuerpo = f"""<article class="art">
-<h1>{E(g['titulo'])}</h1>
+<h1 style="margin-top:22px">{E(g['titulo'])}</h1>
 <p class="meta">Por <a href="/ing-luis-antigua">Ing. Luis Antigua</a> · {fecha_txt(g['fecha'] + 'T12:00:00+00:00')}</p>
 {g['cuerpo']}
 </article>
