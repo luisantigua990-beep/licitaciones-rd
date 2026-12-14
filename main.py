@@ -415,6 +415,11 @@ async def redirigir_a_dominio_oficial(request: Request, call_next):
         return RedirectResponse(destino, status_code=301)
     return await call_next(request)
 
+# ── Web pública (SEO): servicios, licitaciones por proceso, guías, datos,
+#    robots.txt, sitemap.xml y llms.txt. Ver web_publica.py ──
+import web_publica
+web_publica.instalar(app, supabase)
+
 # ── Agentes de growth marketing ──────────────────────────
 app.include_router(agentes_router)
 app.include_router(social_router)
